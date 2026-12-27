@@ -1,0 +1,43 @@
+# Copyright (C) 2024-2026 Dave Mollen
+# From dm-Vibrato, https://github.com/davemollen/dm-Vibrato
+# Modified in 2026 for the LoopPad, Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+
+<http://looperlative.com/plugins/stereo_vibrato>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-stereo-vibrato.html> ;
+        modgui:stylesheet <modgui/stylesheet-stereo-vibrato.css> ;
+        modgui:screenshot <modgui/screenshot-stereo-vibrato.png> ;
+        modgui:thumbnail <modgui/thumbnail-stereo-vibrato.png> ;
+        modgui:brand "Looperlative" ;
+        modgui:label "Stereo Vibrato" ;
+        modgui:model "boxy" ;
+        modgui:panel "1-select-4-knobs" ;
+        modgui:color "red" ;
+        modgui:knob "steel" ;
+        modgui:port [
+            lv2:index 0 ;
+            lv2:symbol "freq" ;
+            lv2:name "Freq" ;
+        ] , [
+            lv2:index 1 ;
+            lv2:symbol "depth" ;
+            lv2:name "Depth" ;
+        ] , [
+            lv2:index 2 ;
+            lv2:symbol "shape" ;
+            lv2:name "Shape" ;
+        ] , [
+            lv2:index 3 ;
+            lv2:symbol "chance" ;
+            lv2:name "Chance" ;
+        ] , [
+            lv2:index 4 ;
+            lv2:symbol "spread" ;
+            lv2:name "Spread" ;
+        ] ;
+    ] .

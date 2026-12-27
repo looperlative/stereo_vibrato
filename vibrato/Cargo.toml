@@ -1,0 +1,11 @@
+# Copyright (C) 2024-2026 Dave Mollen
+# From dm-Vibrato, https://github.com/davemollen/dm-Vibrato
+# SPDX-License-Identifier: GPL-3.0-only
+
+[package]
+name = "vibrato"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fastrand = "2.5.0"
