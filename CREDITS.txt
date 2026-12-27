@@ -1,0 +1,31 @@
+CREDITS
+
+This pedal is a modified version of dm-Vibrato by Dave Mollen.
+  https://github.com/davemollen/dm-Vibrato
+  Copyright (C) 2024-2026 Dave Mollen
+
+Modifications Copyright (C) 2026 Robert Amstadt
+
+Both are under the GNU General Public License, version 3 only. See LICENSE.
+Source code for this pedal: https://github.com/looperlative/stereo_vibrato
+
+Some of the pictures, such as the footswitch, also appear in MOD Audio's mod-ui.
+  https://github.com/mod-audio/mod-ui
+
+LIBRARIES INSIDE THE COMPILED PLUGIN
+
+rust-lv2, by its contributors; Dave Mollen's version is used
+  https://github.com/davemollen/rust-lv2
+  MIT or Apache-2.0; see licenses/rust-lv2
+
+wmidi, by its contributors
+  https://github.com/RustAudio/wmidi
+  MIT; see licenses/wmidi
+
+fastrand, by Stjepan Glavina
+  https://github.com/smol-rs/fastrand
+  Apache-2.0 or MIT; see licenses/fastrand
+
+The Rust standard library, by The Rust Project contributors
+  https://github.com/rust-lang/rust
+  MIT or Apache-2.0; the same license texts are in licenses/rust-lv2

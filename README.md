@@ -121,3 +121,4 @@ licenses: MIT or Apache-2.0, plus Unicode-3.0 for `unicode-ident`. Most carry
 their license files. `lv2-log`, `lv2-patch` and `mod-license` don't; they are part
 of [rust-lv2](https://github.com/davemollen/rust-lv2), whose license files are in
 [`licenses/rust-lv2`](licenses/rust-lv2).
+[`CREDITS.txt`](CREDITS.txt) lists the ones inside the compiled plugin.

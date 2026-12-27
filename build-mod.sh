@@ -94,6 +94,12 @@ install -m 644 "${HERE}/stereo_vibrato.ttl"   "${BUNDLE}/stereo_vibrato.ttl"
 install -m 644 "${HERE}/modgui.ttl"       "${BUNDLE}/modgui.ttl"
 cp -r "${HERE}/modgui" "${BUNDLE}/modgui"
 chmod -R a+rX "${BUNDLE}/modgui"
+# The GPL asks for its text to go along with the program. The credits and the
+# licenses of the Rust libraries inside the .so go with it too.
+install -m 644 "${HERE}/LICENSE"     "${BUNDLE}/LICENSE"
+install -m 644 "${HERE}/CREDITS.txt" "${BUNDLE}/CREDITS.txt"
+cp -r "${HERE}/licenses" "${BUNDLE}/licenses"
+chmod -R a+rX "${BUNDLE}/licenses"
 
 # --- gate ------------------------------------------------------------------
 # A host-arch .so and a missing modgui are both silent at build time and only
