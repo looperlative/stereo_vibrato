@@ -24,7 +24,7 @@
 	mod:brand "Looperlative" ;
 	mod:label "Stereo Vibrato" ;
 	lv2:minorVersion 2 ;
-	lv2:microVersion 0 ;
+	lv2:microVersion 2 ;
 	rdfs:comment """
 A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left and right together, also with the random shapes. Spread makes the right side run behind the left, up to half a cycle, where one side goes sharp while the other goes flat.
 """ ;
@@ -34,6 +34,7 @@ A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left a
 		lv2:index 0 ;
 		lv2:symbol "freq" ;
 		lv2:name "Freq" ;
+		rdfs:comment "How many times per second the pitch goes up and down." ;
 		lv2:portProperty pprops:logarithmic , mod:tempoRelatedDynamicScalePoints ;
 		lv2:default 5.0 ;
 		lv2:minimum 0.1 ;
@@ -44,6 +45,7 @@ A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left a
 		lv2:index 1 ;
 		lv2:symbol "depth" ;
 		lv2:name "Depth" ;
+		rdfs:comment "How far the pitch bends. The bend stays the same size when you change Freq." ;
 		lv2:default 33.0 ;
 		lv2:minimum 0.0 ;
 		lv2:maximum 100.0 ;
@@ -53,6 +55,7 @@ A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left a
 		lv2:index 2 ;
 		lv2:symbol "shape" ;
 		lv2:name "Shape" ;
+		rdfs:comment "How the pitch moves in each cycle. The last three are random." ;
 		lv2:portProperty lv2:integer;
 		lv2:portProperty lv2:enumeration ;
 		lv2:default 1 ;
@@ -71,6 +74,7 @@ A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left a
 		lv2:index 3 ;
 		lv2:symbol "chance" ;
 		lv2:name "Chance" ;
+		rdfs:comment "How likely each cycle is to bend the pitch. At 100% every one does. Lower it for vibrato that comes and goes." ;
 		lv2:default 100.0 ;
 		lv2:minimum 0.0 ;
 		lv2:maximum 100.0 ;
@@ -110,6 +114,7 @@ A stereo vibrato effect, based on Dave Mollen's dm-Vibrato. One LFO bends left a
 		lv2:index 9 ;
 		lv2:symbol "spread" ;
 		lv2:name "Spread" ;
+		rdfs:comment "How far the right side runs behind the left. At 100% it is half a cycle, so one side goes sharp while the other goes flat." ;
 		lv2:default 0.0 ;
 		lv2:minimum 0.0 ;
 		lv2:maximum 100.0 ;
