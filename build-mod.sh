@@ -34,6 +34,7 @@ LOOPPAD_ROOT="${LOOPPAD_ROOT:-${HOME}/Sources/LoopPad_Jack2}"
 OUT="${LOOPPAD_ROOT}/Buildroot/build/output"
 SYSROOT="${OUT}/staging"
 CC="${OUT}/host/bin/aarch64-buildroot-linux-gnu-gcc"
+STRIP="${OUT}/host/bin/aarch64-buildroot-linux-gnu-strip"
 
 export RUSTUP_HOME="${LOOPPAD_ROOT}/plugins/build/rust/rustup"
 CARGO="${LOOPPAD_ROOT}/plugins/build/rust/cargo/bin/cargo"
@@ -75,9 +76,12 @@ command -v file >/dev/null || die "missing host tool: file"
 
 # --- compile ---------------------------------------------------------------
 # Run from HERE so cargo picks up .cargo/config.toml (release LTO).
+# Rust's panic messages name the source file. The remap makes that a path inside
+# this project instead of one on the build machine; strip does not remove it.
 echo "Compiling ${SO_NAME} for ${RUST_TARGET} with ${RUST_TOOLCHAIN}..."
 mkdir -p "${WORK}"
 (cd "${HERE}" && env CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER="${CC}" \
+    CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${HERE}=stereo_vibrato" \
     "${CARGO}" "+${RUST_TOOLCHAIN}" build --release --locked --offline \
         --target "${RUST_TARGET}" --manifest-path lv2/Cargo.toml) \
     >"${WORK}/cargo.log" 2>&1 \
@@ -88,7 +92,9 @@ ARTIFACT="${CARGO_TARGET_DIR}/${RUST_TARGET}/release/${SO_NAME}"
 # --- assemble the bundle ---------------------------------------------------
 rm -rf "${STAGE}"
 mkdir -p "${BUNDLE}"
-install -m 644 "${ARTIFACT}"              "${BUNDLE}/${SO_NAME}"
+# ${ARTIFACT} keeps its symbols, for reading a crash report.
+"${STRIP}" --strip-unneeded -o "${BUNDLE}/${SO_NAME}" "${ARTIFACT}"
+chmod 644 "${BUNDLE}/${SO_NAME}"
 install -m 644 "${HERE}/manifest.ttl"     "${BUNDLE}/manifest.ttl"
 install -m 644 "${HERE}/stereo_vibrato.ttl"   "${BUNDLE}/stereo_vibrato.ttl"
 install -m 644 "${HERE}/modgui.ttl"       "${BUNDLE}/modgui.ttl"
@@ -114,6 +120,10 @@ printf '  %-24s %-11s %-7s %s\n' bundle arch modgui uri
 printf '  %-24s %-11s %-7s %s\n' "${BUNDLE_NAME}" "${arch}" "${gui}" "${uri}"
 
 [ "${arch}" = "ARM aarch64" ] || die "wrong architecture - is ${CC} the rootfs compiler?"
+# The compiler can leave the build machine's folder names in the .so.
+if LC_ALL=C grep -aqF -e "${HERE}/" -e "${LOOPPAD_ROOT}/" "${BUNDLE}/${SO_NAME}"; then
+    die "${SO_NAME} contains folder names of this computer"
+fi
 [ "${gui}" = yes ]            || die "bundle has no modgui - mod-ui would render generic sliders"
 [ -n "${uri}" ]               || die "no plugin URI in manifest.ttl"
 
