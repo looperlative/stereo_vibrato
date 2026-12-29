@@ -12,10 +12,10 @@
 #   make images     regenerate the modgui screenshot and thumbnail
 #   make clean
 #
-# The Rust toolchain is the one LoopPad_Jack2/plugins/build-plugins.sh bootstraps
+# The Rust toolchain is the one LoopPad_Unified/plugins/build-plugins.sh bootstraps
 # for the dm-* plugins. The crates are in vendor/, so nothing is downloaded.
 
-LOOPPAD_ROOT ?= $(HOME)/Sources/LoopPad_Jack2
+LOOPPAD_ROOT ?= $(HOME)/Sources/LoopPad_Unified
 RUST_HOME = $(LOOPPAD_ROOT)/plugins/build/rust
 RUST_TOOLCHAIN = nightly-2026-08-08
 
